@@ -26,7 +26,7 @@ GoVersion : go1.27.4
 Platform  : linux/amd64
 ```
 
-`version.Short()` prints only the version, and `version.Version`, `version.GitCommit` and `version.BuildDate` can be read directly.
+`version.Short()` returns only the version (e.g. `v1.0.0`), handy in scripts, and `version.Version`, `version.GitCommit` and `version.BuildDate` can be read directly.
 
 Without `-ldflags` (e.g. `go run`), the values default to `development`, `none` and `unknown`.
 
