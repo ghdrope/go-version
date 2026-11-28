@@ -2,9 +2,7 @@ package version
 
 import (
 	"fmt"
-	"reflect"
 	"runtime"
-	"strings"
 )
 
 // These variables are set at build time using -ldflags.
@@ -40,18 +38,13 @@ func get() info {
 
 // string returns a multi-line version string.
 func (i info) string() string {
-	v := reflect.ValueOf(i)
-	t := v.Type()
-	var sb strings.Builder
-	for j := 0; j < v.NumField(); j++ {
-		name := t.Field(j).Name
-		value := v.Field(j).Interface()
-		fmt.Fprintf(&sb, "%-10s: %v", name, value)
-		if j < v.NumField()-1 {
-			sb.WriteString("\n")
-		}
-	}
-	return sb.String()
+	return fmt.Sprintf(
+		"Version   : %s\n"+
+			"GitCommit : %s\n"+
+			"BuildDate : %s\n"+
+			"GoVersion : %s\n"+
+			"Platform  : %s",
+		i.Version, i.GitCommit, i.BuildDate, i.GoVersion, i.Platform)
 }
 
 // short returns only the version string.
