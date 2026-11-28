@@ -47,9 +47,9 @@ func (i info) string() string {
 		i.Version, i.GitCommit, i.BuildDate, i.GoVersion, i.Platform)
 }
 
-// short returns only the version string.
+// short returns only the version, with no label, so it can be used in scripts.
 func (i info) short() string {
-	return fmt.Sprintf("Version:    %s", i.Version)
+	return i.Version
 }
 
 // String returns full version info directly (helper).

@@ -100,21 +100,13 @@ func TestInfoStringCoversAllFields(t *testing.T) {
 	}
 }
 
-// TestInfoShort verifies short() contains only the version, aligned with the
-// value column of string().
+// TestInfoShort verifies short() returns only the version, with no label,
+// so scripts can use it directly (e.g. `tool version --short`).
 func TestInfoShort(t *testing.T) {
 	in := info{Version: "v1.2.3", GitCommit: "abc123", Platform: "linux/amd64"}
 
-	got := in.short()
-	if want := "Version:    v1.2.3"; got != want {
+	if got, want := in.short(), "v1.2.3"; got != want {
 		t.Errorf("info.short() = %q; want %q", got, want)
-	}
-
-	// The value must start at the same column as in string(), so both
-	// outputs line up when printed one after the other.
-	firstLine := strings.SplitN(in.string(), "\n", 2)[0]
-	if strings.Index(got, "v1.2.3") != strings.Index(firstLine, "v1.2.3") {
-		t.Errorf("short() value column misaligned with string(): %q vs %q", got, firstLine)
 	}
 }
 
@@ -131,7 +123,7 @@ func TestHelpers(t *testing.T) {
 		t.Errorf("String() =\n%s\nwant\n%s", got, wantString)
 	}
 
-	if got, want := Short(), "Version:    v9.9.9"; got != want {
+	if got, want := Short(), "v9.9.9"; got != want {
 		t.Errorf("Short() = %q; want %q", got, want)
 	}
 }
@@ -170,7 +162,7 @@ func TestLdflagsInjection(t *testing.T) {
 		"Version   : v1.2.3",
 		"GitCommit : abc123",
 		"BuildDate : 2026-03-19T10:00:00Z",
-		"Version:    v1.2.3",
+		"=== Short() ===\nv1.2.3\n",
 	} {
 		if !strings.Contains(string(out), want) {
 			t.Errorf("binary output missing %q\noutput:\n%s", want, out)
@@ -180,5 +172,5 @@ func TestLdflagsInjection(t *testing.T) {
 
 func ExampleShort() {
 	fmt.Println(Short())
-	// Output: Version:    development
+	// Output: development
 }
